@@ -24,6 +24,13 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back what was written: the graded artifact must be exactly
+    # the validated line, with no trailing newline or extra bytes, so a
+    # partial or interrupted write can never ship a wrong artifact.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise ValueError("entry.txt does not match the validated line")
 
 
 if __name__ == "__main__":

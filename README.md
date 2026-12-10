@@ -21,7 +21,9 @@ time Earth finally pays attention.
 ## How it works
 
 `main.py` holds the entry text, validates it against the gate (1–140
-characters, single line), and writes it to `/output/entry.txt`. Run it with:
+characters, single line), and writes it to `/output/entry.txt`. After
+writing, it reads the file back and fails if the bytes differ from the
+validated line, so a partial write can never ship a wrong artifact. Run it with:
 
 ```sh
 python3 main.py
